@@ -1,0 +1,71 @@
+version: "3.8"
+
+services:
+  # FastAPI Backend
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./experiments:/app/experiments
+    environment:
+      - LOG_LEVEL=INFO
+      - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=postgresql://nmaiuser:nmaipass@postgres:5432/nmai
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+
+  # Dashboard (Next.js frontend)
+  dashboard:
+    build:
+      context: ./dashboard/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Worker for simuleringer og trening
+  worker:
+    build: .
+    command: python -m scripts.cli simulate --runs 100
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./experiments:/app/experiments
+    environment:
+      - LOG_LEVEL=INFO
+      - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=postgresql://nmaiuser:nmaipass@postgres:5432/nmai
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+
+  # PostgreSQL for metadata
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: nmaiuser
+      POSTGRES_PASSWORD: nmaipass
+      POSTGRES_DB: nmai
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  # Redis for job queue
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
