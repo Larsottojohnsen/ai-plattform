@@ -3,715 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NM i AI 2026 — AI Platform Dashboard</title>
+    <title>NM i AI 2026 — Bot Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/dashboard.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <div class="brand-icon">
-                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="32" height="32" rx="8" fill="url(#grad1)"/>
-                        <path d="M8 16L14 10L20 16L14 22Z" fill="white" opacity="0.9"/>
-                        <path d="M14 16L20 10L26 16L20 22Z" fill="white" opacity="0.6"/>
-                        <defs><linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
-                    </svg>
-                </div>
-                <span class="brand-text">NM i AI 2026</span>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="brand">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#6366f1" stroke-width="2.5"/><circle cx="16" cy="16" r="6" fill="#6366f1"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="brand-name">NM i AI 2026</span>
             </div>
-            <div class="nav-links">
-                <a href="#overview" class="nav-link active">Oversikt</a>
-                <a href="#architecture" class="nav-link">Arkitektur</a>
-                <a href="#solver" class="nav-link">Solver</a>
-                <a href="#simulator" class="nav-link">Simulator</a>
-                <a href="#training" class="nav-link">Training</a>
-                <a href="#api" class="nav-link">API</a>
-                <a href="#setup" class="nav-link">Oppsett</a>
-            </div>
-            <div class="nav-status">
-                <span class="status-dot"></span>
-                <span class="status-text">v0.1.0</span>
+        </div>
+        <div class="nav-center">
+            <button class="nav-tab active" data-tab="game">Spill</button>
+            <button class="nav-tab" data-tab="stats">Statistikk</button>
+            <button class="nav-tab" data-tab="log">Logg</button>
+            <button class="nav-tab" data-tab="config">Konfigurasjon</button>
+        </div>
+        <div class="nav-right">
+            <div class="connection-status" id="connStatus">
+                <span class="status-dot disconnected"></span>
+                <span class="status-label">Frakoblet</span>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="overview">
-        <div class="hero-bg">
-            <div class="grid-animation" id="gridAnimation"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-badge">Modulaer AI-Konkurranseplattform</div>
-            <h1 class="hero-title">NM i AI 2026<br><span class="gradient-text">Full System Platform</span></h1>
-            <p class="hero-subtitle">En komplett plattform for a loese Grocery Bot optimalt, trene seg selv kontinuerlig, emulere konkurransemiljoet lokalt, og visualisere alt i sanntid.</p>
-            <div class="hero-actions">
-                <a href="#setup" class="btn btn-primary">Kom i gang</a>
-                <a href="https://github.com/Larsottojohnsen/ai-plattform" class="btn btn-secondary" target="_blank">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    GitHub Repo
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number" data-target="5">0</div>
-                    <div class="stat-label">Hovedsystemer</div>
+    <!-- MAIN LAYOUT -->
+    <main class="main-layout">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar sidebar-left">
+            <div class="panel">
+                <h3 class="panel-title">Tilkobling</h3>
+                <div class="form-group">
+                    <label>WebSocket URL</label>
+                    <textarea id="wsUrl" rows="3" placeholder="wss://game.ainm.no/ws?token=..."></textarea>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="26">0</div>
-                    <div class="stat-label">Spesifikasjoner</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="4">0</div>
-                    <div class="stat-label">Task Adapters</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="3">0</div>
-                    <div class="stat-label">Milepæler</div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="btnConnect">Koble til</button>
+                    <button class="btn btn-danger" id="btnDisconnect" disabled>Koble fra</button>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Architecture -->
-    <section class="section" id="architecture">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">System Design</div>
-                <h2 class="section-title">Overordnet Arkitektur</h2>
-                <p class="section-desc">Systemet bestar av 5 hovedsystemer som jobber sammen for a loese AI-konkurranser optimalt.</p>
-            </div>
-
-            <div class="arch-flow">
-                <div class="flow-diagram">
-                    <div class="flow-row main-flow">
-                        <div class="flow-node node-server">
-                            <div class="node-icon">&#x1F310;</div>
-                            <div class="node-title">Competition Server</div>
-                            <div class="node-desc">Ekstern NM i AI server</div>
-                        </div>
-                        <div class="flow-arrow">&rarr;</div>
-                        <div class="flow-node node-adapter">
-                            <div class="node-icon">&#x1F504;</div>
-                            <div class="node-title">Environment Adapter</div>
-                            <div class="node-desc">Oversetter format</div>
-                        </div>
-                        <div class="flow-arrow">&rarr;</div>
-                        <div class="flow-node node-solver">
-                            <div class="node-icon">&#x1F9E0;</div>
-                            <div class="node-title">Solver Engine</div>
-                            <div class="node-desc">Beregner handlinger</div>
-                        </div>
-                        <div class="flow-arrow">&rarr;</div>
-                        <div class="flow-node node-action">
-                            <div class="node-icon">&#x26A1;</div>
-                            <div class="node-title">Action Generator</div>
-                            <div class="node-desc">Produserer output</div>
-                        </div>
-                    </div>
-                    <div class="flow-row parallel-flow">
-                        <div class="flow-node node-sim">
-                            <div class="node-icon">&#x1F3AE;</div>
-                            <div class="node-title">Lokal Simulator</div>
-                            <div class="node-desc">Emulerer miljoe</div>
-                        </div>
-                        <div class="flow-arrow">&rarr;</div>
-                        <div class="flow-node node-train">
-                            <div class="node-icon">&#x1F4C8;</div>
-                            <div class="node-title">Training Engine</div>
-                            <div class="node-desc">Optuna tuning</div>
-                        </div>
-                        <div class="flow-arrow">&rarr;</div>
-                        <div class="flow-node node-param">
-                            <div class="node-icon">&#x1F527;</div>
-                            <div class="node-title">Parameter Tuning</div>
-                            <div class="node-desc">Optimalisering</div>
-                        </div>
-                        <div class="flow-arrow">&rarr;</div>
-                        <div class="flow-node node-policy">
-                            <div class="node-icon">&#x1F4BE;</div>
-                            <div class="node-title">Policy Store</div>
-                            <div class="node-desc">Lagrer beste policy</div>
-                        </div>
+            <div class="panel">
+                <h3 class="panel-title">Bot-kontroll</h3>
+                <div class="btn-row">
+                    <button class="btn btn-success" id="btnStartBot" disabled>Start Bot</button>
+                    <button class="btn btn-warning" id="btnStopBot" disabled>Stopp Bot</button>
+                </div>
+                <div class="form-group" style="margin-top:12px">
+                    <label>Modus</label>
+                    <select id="botMode">
+                        <option value="auto">Auto-solver</option>
+                        <option value="manual">Manuell (piltaster)</option>
+                        <option value="watch">Observer (ingen handlinger)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Hastighet</label>
+                    <div class="speed-control">
+                        <input type="range" id="speedSlider" min="0" max="500" value="0">
+                        <span id="speedLabel">0ms delay</span>
                     </div>
                 </div>
             </div>
 
-            <!-- 5 Systems Cards -->
-            <div class="systems-grid">
-                <div class="system-card">
-                    <div class="system-number">01</div>
-                    <h3>Competition Core</h3>
-                    <p>Konfigurasjon, logging, telemetri, replay-system og evaluering. Hjertet av plattformen.</p>
-                    <div class="system-tech">config / logging / telemetry / replay / evaluation</div>
-                </div>
-                <div class="system-card">
-                    <div class="system-number">02</div>
-                    <h3>Environment Adapter</h3>
-                    <p>Oversetter mellom competition-format og intern API. Stotter Grocery Bot, CV, ML og LLM.</p>
-                    <div class="system-tech">grocery_bot / cv_task / ml_task / llm_task</div>
-                </div>
-                <div class="system-card">
-                    <div class="system-number">03</div>
-                    <h3>Solver Engine</h3>
-                    <p>Inneholder alle solver-implementasjoner. Grocery Bot bruker A*, Hungarian Algorithm og Cooperative A*.</p>
-                    <div class="system-tech">planner / assignment / pathfinding / collision</div>
-                </div>
-                <div class="system-card">
-                    <div class="system-number">04</div>
-                    <h3>Training System</h3>
-                    <p>Automatisk tuning av heuristics med Optuna. Kontinuerlig self-training pipeline.</p>
-                    <div class="system-tech">tuner / evaluator / promotion / replay_analysis</div>
-                </div>
-                <div class="system-card">
-                    <div class="system-number">05</div>
-                    <h3>Web Interface</h3>
-                    <p>Dashboard for visualisering, simulering, treningsgrafer, leaderboard og policy-sammenligning.</p>
-                    <div class="system-tech">Next.js / React / Tailwind / Three.js / FastAPI</div>
+            <div class="panel">
+                <h3 class="panel-title">Spillstatus</h3>
+                <div class="stat-list">
+                    <div class="stat-row"><span>Runde</span><span id="statRound">-/-</span></div>
+                    <div class="stat-row"><span>Score</span><span id="statScore" class="highlight">0</span></div>
+                    <div class="stat-row"><span>Ordrer fullfort</span><span id="statOrders">0/0</span></div>
+                    <div class="stat-row"><span>Aktiv ordre</span><span id="statActiveOrder">-</span></div>
+                    <div class="stat-row"><span>Bot-posisjon</span><span id="statBotPos">-</span></div>
+                    <div class="stat-row"><span>Inventory</span><span id="statInventory">tom</span></div>
+                    <div class="stat-row"><span>Siste handling</span><span id="statLastAction">-</span></div>
+                    <div class="stat-row"><span>Action status</span><span id="statActionStatus">-</span></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </aside>
 
-    <!-- Solver Pipeline -->
-    <section class="section section-dark" id="solver">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">Grocery Bot</div>
-                <h2 class="section-title">Solver Pipeline</h2>
-                <p class="section-desc">Komplett pipeline fra game state til optimale handlinger.</p>
+        <!-- CENTER: Game Tab -->
+        <section class="center-area" id="tabGame">
+            <div class="grid-header">
+                <h2>Grocery Bot — Live View</h2>
+                <div class="grid-info">
+                    <span id="gridSize">-</span>
+                    <span class="sep">|</span>
+                    <span id="roundProgress">Runde -/-</span>
+                </div>
             </div>
+            <div class="grid-wrapper">
+                <canvas id="gameCanvas" width="720" height="600"></canvas>
+            </div>
+            <div class="legend">
+                <div class="legend-item"><span class="legend-color wall"></span> Vegg</div>
+                <div class="legend-item"><span class="legend-color floor"></span> Gulv</div>
+                <div class="legend-item"><span class="legend-color bot"></span> Bot</div>
+                <div class="legend-item"><span class="legend-color dropoff"></span> Drop-off</div>
+                <div class="legend-item"><span class="legend-color item-needed"></span> Item (trengs)</div>
+                <div class="legend-item"><span class="legend-color item-other"></span> Item (annet)</div>
+                <div class="legend-item"><span class="legend-color target"></span> Bot-maal</div>
+            </div>
+        </section>
 
-            <div class="pipeline-container">
-                <div class="pipeline-step">
-                    <div class="step-header">
-                        <div class="step-num">1</div>
-                        <h3>Game State</h3>
-                    </div>
-                    <p>Mottar grid, bots, items, ordrer og drop zones fra server eller simulator.</p>
-                </div>
-                <div class="pipeline-connector"></div>
-                <div class="pipeline-step">
-                    <div class="step-header">
-                        <div class="step-num">2</div>
-                        <h3>Planner</h3>
-                    </div>
-                    <p>Prioriterer items basert pa ordrer. Score = priority_weight / distance.</p>
-                    <div class="code-block">
-                        <code>active_order_weight = 10<br>preview_order_weight = 4<br>distance_penalty = 1</code>
-                    </div>
-                </div>
-                <div class="pipeline-connector"></div>
-                <div class="pipeline-step">
-                    <div class="step-header">
-                        <div class="step-num">3</div>
-                        <h3>Task Assignment</h3>
-                    </div>
-                    <p>Hungarian Algorithm for optimal bot-til-item matching.</p>
-                    <div class="code-block">
-                        <code>cost(bot, item) = path_length<br>scipy.optimize.linear_sum_assignment</code>
-                    </div>
-                </div>
-                <div class="pipeline-connector"></div>
-                <div class="pipeline-step">
-                    <div class="step-header">
-                        <div class="step-num">4</div>
-                        <h3>Pathfinding</h3>
-                    </div>
-                    <p>A* med Manhattan distance heuristikk og path caching.</p>
-                    <div class="code-block">
-                        <code>Algoritme: A*<br>Heuristikk: Manhattan distance<br>Cache: path_cache[(start, target)]</code>
-                    </div>
-                </div>
-                <div class="pipeline-connector"></div>
-                <div class="pipeline-step">
-                    <div class="step-header">
-                        <div class="step-num">5</div>
-                        <h3>Action Generator</h3>
-                    </div>
-                    <p>Genererer move/pickup/dropoff handlinger med Cooperative A* for kollisjonsfri navigasjon.</p>
-                </div>
+        <!-- STATS TAB -->
+        <section class="center-area hidden" id="tabStats">
+            <div class="grid-header"><h2>Statistikk</h2></div>
+            <div class="stats-cards">
+                <div class="stat-card"><div class="sc-val" id="sTotalScore">0</div><div class="sc-label">Total Score</div></div>
+                <div class="stat-card"><div class="sc-val" id="sCompleted">0</div><div class="sc-label">Ordrer fullfort</div></div>
+                <div class="stat-card"><div class="sc-val" id="sAvgScore">0.0</div><div class="sc-label">Score/Runde</div></div>
+                <div class="stat-card"><div class="sc-val" id="sPickups">0</div><div class="sc-label">Items plukket</div></div>
+                <div class="stat-card"><div class="sc-val" id="sDropoffs">0</div><div class="sc-label">Dropoffs</div></div>
+                <div class="stat-card"><div class="sc-val" id="sMoves">0</div><div class="sc-label">Moves</div></div>
             </div>
+            <div class="chart-box">
+                <h3>Score over tid</h3>
+                <canvas id="scoreChart"></canvas>
+            </div>
+        </section>
 
-            <!-- Strategy Cards -->
-            <div class="strategy-grid">
-                <div class="strategy-card">
-                    <h4>Inventory Strategy</h4>
-                    <ul>
-                        <li>Inventory limit: <strong>3 items</strong></li>
-                        <li>Fyll inventar for dropoff</li>
-                        <li>Unntak: lever hvis ordre nesten komplett</li>
-                    </ul>
-                </div>
-                <div class="strategy-card">
-                    <h4>Collision Avoidance</h4>
-                    <ul>
-                        <li>Reservation table: <strong>grid[x, y, time]</strong></li>
-                        <li>Cooperative A* algoritme</li>
-                        <li>Dynamisk omruting</li>
-                    </ul>
-                </div>
-                <div class="strategy-card">
-                    <h4>Dropoff Strategy</h4>
-                    <ul>
-                        <li>Nightmare: <strong>3 dropoff zones</strong></li>
-                        <li>Velg: argmin(distance(bot &rarr; zone))</li>
-                        <li>Minimerer leveringstid</li>
-                    </ul>
-                </div>
+        <!-- LOG TAB -->
+        <section class="center-area hidden" id="tabLog">
+            <div class="grid-header">
+                <h2>Hendelseslogg</h2>
+                <button class="btn btn-small" id="btnClearLog">Tøm logg</button>
             </div>
-        </div>
-    </section>
+            <div class="log-container" id="logContainer"></div>
+        </section>
 
-    <!-- Simulator -->
-    <section class="section" id="simulator">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">Lokal Trening</div>
-                <h2 class="section-title">Lokal Simulator</h2>
-                <p class="section-desc">Emulerer hele spillmotoren lokalt. Tren ubegrenset uten a bruke server-tokens.</p>
+        <!-- CONFIG TAB -->
+        <section class="center-area hidden" id="tabConfig">
+            <div class="grid-header"><h2>Solver-konfigurasjon</h2></div>
+            <div class="config-grid">
+                <div class="panel">
+                    <h3 class="panel-title">Solver-parametere</h3>
+                    <div class="form-group"><label>active_order_weight</label><input type="number" id="cfgActiveWeight" value="10" step="0.5" min="1" max="20"></div>
+                    <div class="form-group"><label>preview_order_weight</label><input type="number" id="cfgPreviewWeight" value="4" step="0.5" min="0.5" max="10"></div>
+                    <div class="form-group"><label>inventory_fill_target</label><input type="number" id="cfgInvTarget" value="3" step="1" min="1" max="5"></div>
+                </div>
+                <div class="panel">
+                    <h3 class="panel-title">Strategi</h3>
+                    <div class="form-group"><label>Prioritering</label>
+                        <select id="cfgStrategy">
+                            <option value="nearest_needed">Naermeste nodvendige item</option>
+                            <option value="fill_then_deliver">Fyll inventory, lever alt</option>
+                            <option value="one_at_a_time">En om gangen</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Dropoff-trigger</label>
+                        <select id="cfgDropoff">
+                            <option value="when_needed">Naar vi har nodvendige items</option>
+                            <option value="when_full">Naar inventory er fullt</option>
+                            <option value="asap">Lever saa fort som mulig</option>
+                        </select>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="sim-features">
-                <div class="sim-left">
-                    <div class="feature-list">
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Grid med vegger og aisles</div>
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Items og ordregenerering</div>
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Drop zones og bots</div>
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Kollisjonshandtering</div>
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Inventory-system</div>
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Runder og scoring</div>
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Deterministisk med seed</div>
-                        <div class="feature-item"><span class="feature-check">&#x2713;</span> Batch-simulering</div>
-                    </div>
-                </div>
-                <div class="sim-right">
-                    <div class="terminal">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                            </div>
-                            <span class="terminal-title">Terminal</span>
-                        </div>
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span> python scripts/run_simulations.py \</div>
-                            <div class="terminal-line">&nbsp;&nbsp;&nbsp;&nbsp;--difficulty nightmare \</div>
-                            <div class="terminal-line">&nbsp;&nbsp;&nbsp;&nbsp;--runs 5000</div>
-                            <div class="terminal-line output">&nbsp;</div>
-                            <div class="terminal-line output">Running 5000 simulations (nightmare)</div>
-                            <div class="terminal-line output">Progress: 5000/5000 (42.3s)</div>
-                            <div class="terminal-line output">&nbsp;</div>
-                            <div class="terminal-line output">==================================</div>
-                            <div class="terminal-line output">RESULTATER (nightmare)</div>
-                            <div class="terminal-line output">==================================</div>
-                            <div class="terminal-line output">&nbsp;&nbsp;Mean score:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;847.32</div>
-                            <div class="terminal-line output">&nbsp;&nbsp;Variance:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;124.56</div>
-                            <div class="terminal-line output">&nbsp;&nbsp;Completion rate: 94.2%</div>
-                            <div class="terminal-line output">&nbsp;&nbsp;Avg time/run:&nbsp;&nbsp;&nbsp;&nbsp;8.5ms</div>
-                        </div>
-                    </div>
-                </div>
+        <!-- RIGHT SIDEBAR -->
+        <aside class="sidebar sidebar-right">
+            <div class="panel">
+                <h3 class="panel-title">Ordrer</h3>
+                <div id="ordersList" class="orders-list"><div class="empty-state">Koble til for aa se ordrer</div></div>
             </div>
+            <div class="panel">
+                <h3 class="panel-title">Items paa kartet</h3>
+                <div id="itemsList" class="items-list"><div class="empty-state">Koble til for aa se items</div></div>
+            </div>
+            <div class="panel">
+                <h3 class="panel-title">Bot Inventory</h3>
+                <div id="inventoryList" class="inventory-list"><div class="empty-state">Tom</div></div>
+            </div>
+        </aside>
+    </main>
 
-            <div class="sim-structure">
-                <h3>Simulator Struktur</h3>
-                <div class="file-tree">
-                    <div class="tree-item folder">simulator/</div>
-                    <div class="tree-item file indent-1">engine.py <span class="tree-desc">Hovedmotor med grid, bots, items</span></div>
-                    <div class="tree-item file indent-1">entities.py <span class="tree-desc">Bot, Item, Order dataklasser</span></div>
-                    <div class="tree-item file indent-1">rules.py <span class="tree-desc">Spillregler og validering</span></div>
-                    <div class="tree-item file indent-1">scoring.py <span class="tree-desc">Poengberegning</span></div>
-                    <div class="tree-item file indent-1">generators.py <span class="tree-desc">Map og ordre-generatorer</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Training -->
-    <section class="section section-dark" id="training">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">Auto-Training</div>
-                <h2 class="section-title">Kontinuerlig Self-Training</h2>
-                <p class="section-desc">Automatisk tuning av heuristics med Optuna. Boten forbedrer seg uten manuell input.</p>
-            </div>
-
-            <div class="training-pipeline">
-                <div class="tp-step"><div class="tp-icon">&#x1F3AC;</div><div class="tp-label">Replay</div></div>
-                <div class="tp-arrow">&rarr;</div>
-                <div class="tp-step"><div class="tp-icon">&#x1F50D;</div><div class="tp-label">Analysis</div></div>
-                <div class="tp-arrow">&rarr;</div>
-                <div class="tp-step"><div class="tp-icon">&#x1F50E;</div><div class="tp-label">Parameter Search</div></div>
-                <div class="tp-arrow">&rarr;</div>
-                <div class="tp-step"><div class="tp-icon">&#x1F9EA;</div><div class="tp-label">Candidate Solver</div></div>
-                <div class="tp-arrow">&rarr;</div>
-                <div class="tp-step"><div class="tp-icon">&#x2696;</div><div class="tp-label">Evaluation</div></div>
-                <div class="tp-arrow">&rarr;</div>
-                <div class="tp-step"><div class="tp-icon">&#x1F451;</div><div class="tp-label">Promotion</div></div>
-            </div>
-
-            <div class="training-details">
-                <div class="detail-card">
-                    <h4>Search Space (Optuna)</h4>
-                    <table class="detail-table">
-                        <tr><td>active_order_weight</td><td>[1.0, 20.0]</td></tr>
-                        <tr><td>preview_order_weight</td><td>[0.5, 10.0]</td></tr>
-                        <tr><td>inventory_fill_target</td><td>[1.0, 3.0]</td></tr>
-                        <tr><td>congestion_penalty</td><td>[0.0, 2.0]</td></tr>
-                        <tr><td>zone_split</td><td>[0.5, 3.0]</td></tr>
-                    </table>
-                </div>
-                <div class="detail-card">
-                    <h4>Promotion Rules</h4>
-                    <div class="rule-list">
-                        <div class="rule"><span class="rule-icon">&#x2713;</span> score &gt; baseline_mean</div>
-                        <div class="rule"><span class="rule-icon">&#x2713;</span> variance &lt; baseline_variance</div>
-                        <div class="rule"><span class="rule-icon">&#x2713;</span> no timeout</div>
-                        <div class="rule"><span class="rule-icon">&#x2713;</span> no invalid actions</div>
-                    </div>
-                </div>
-                <div class="detail-card">
-                    <h4>Auto-Analysis Metrics</h4>
-                    <div class="rule-list">
-                        <div class="rule"><span class="rule-icon">&#x1F4CA;</span> idle time</div>
-                        <div class="rule"><span class="rule-icon">&#x1F4CA;</span> collision count</div>
-                        <div class="rule"><span class="rule-icon">&#x1F4CA;</span> path inefficiency</div>
-                        <div class="rule"><span class="rule-icon">&#x1F4CA;</span> inventory waste</div>
-                        <div class="rule"><span class="rule-icon">&#x1F4CA;</span> late pickups</div>
-                        <div class="rule"><span class="rule-icon">&#x1F4CA;</span> delivery delays</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- API -->
-    <section class="section" id="api">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">Backend</div>
-                <h2 class="section-title">Backend API</h2>
-                <p class="section-desc">FastAPI server med REST endpoints og WebSocket for live simulering.</p>
-            </div>
-
-            <div class="api-grid">
-                <div class="api-card">
-                    <div class="api-method post">POST</div>
-                    <div class="api-path">/simulate</div>
-                    <div class="api-desc">Kjoer simulering</div>
-                </div>
-                <div class="api-card">
-                    <div class="api-method post">POST</div>
-                    <div class="api-path">/train</div>
-                    <div class="api-desc">Start auto-training</div>
-                </div>
-                <div class="api-card">
-                    <div class="api-method get">GET</div>
-                    <div class="api-path">/replays</div>
-                    <div class="api-desc">Hent replays</div>
-                </div>
-                <div class="api-card">
-                    <div class="api-method get">GET</div>
-                    <div class="api-path">/policies</div>
-                    <div class="api-desc">Hent policies</div>
-                </div>
-                <div class="api-card">
-                    <div class="api-method get">GET</div>
-                    <div class="api-path">/metrics</div>
-                    <div class="api-desc">Hent metrikker</div>
-                </div>
-                <div class="api-card">
-                    <div class="api-method ws">WS</div>
-                    <div class="api-path">/live_simulation</div>
-                    <div class="api-desc">Live simulering via WebSocket</div>
-                </div>
-            </div>
-
-            <!-- Tech Stack -->
-            <div class="tech-stack">
-                <h3>Teknologistack</h3>
-                <div class="tech-grid">
-                    <div class="tech-category">
-                        <h4>Runtime</h4>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Python 3.11</span>
-                            <span class="tech-tag">NumPy</span>
-                            <span class="tech-tag">SciPy</span>
-                            <span class="tech-tag">Numba</span>
-                            <span class="tech-tag">NetworkX</span>
-                            <span class="tech-tag">Pandas</span>
-                        </div>
-                    </div>
-                    <div class="tech-category">
-                        <h4>Web</h4>
-                        <div class="tech-tags">
-                            <span class="tech-tag">FastAPI</span>
-                            <span class="tech-tag">WebSocket</span>
-                            <span class="tech-tag">Next.js</span>
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Tailwind</span>
-                            <span class="tech-tag">Three.js</span>
-                        </div>
-                    </div>
-                    <div class="tech-category">
-                        <h4>ML / Training</h4>
-                        <div class="tech-tags">
-                            <span class="tech-tag">PyTorch</span>
-                            <span class="tech-tag">Optuna</span>
-                            <span class="tech-tag">Matplotlib</span>
-                        </div>
-                    </div>
-                    <div class="tech-category">
-                        <h4>Infrastruktur</h4>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Docker</span>
-                            <span class="tech-tag">GitHub Actions</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Redis</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Setup -->
-    <section class="section section-dark" id="setup">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">Kom i gang</div>
-                <h2 class="section-title">Oppsett og Installasjon</h2>
-            </div>
-
-            <div class="setup-grid">
-                <div class="setup-card">
-                    <div class="setup-step">1</div>
-                    <h4>Klon repositoryet</h4>
-                    <div class="terminal terminal-small">
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span> git clone https://github.com/Larsottojohnsen/ai-plattform.git</div>
-                            <div class="terminal-line"><span class="prompt">$</span> cd ai-plattform</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="setup-card">
-                    <div class="setup-step">2</div>
-                    <h4>Installer avhengigheter</h4>
-                    <div class="terminal terminal-small">
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span> python -m venv venv</div>
-                            <div class="terminal-line"><span class="prompt">$</span> source venv/bin/activate</div>
-                            <div class="terminal-line"><span class="prompt">$</span> pip install -r requirements.txt</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="setup-card">
-                    <div class="setup-step">3</div>
-                    <h4>Kjoer lokal simulering</h4>
-                    <div class="terminal terminal-small">
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span> python scripts/run_simulations.py \</div>
-                            <div class="terminal-line">&nbsp;&nbsp;&nbsp;&nbsp;--difficulty nightmare --runs 1000</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="setup-card">
-                    <div class="setup-step">4</div>
-                    <h4>Koble til live server</h4>
-                    <div class="terminal terminal-small">
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span> python -m scripts.cli run-live \</div>
-                            <div class="terminal-line">&nbsp;&nbsp;&nbsp;&nbsp;--server wss://competition.nmai.no</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="setup-card">
-                    <div class="setup-step">5</div>
-                    <h4>Docker (full stack)</h4>
-                    <div class="terminal terminal-small">
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span> docker-compose up -d</div>
-                            <div class="terminal-line output">Creating api ... done</div>
-                            <div class="terminal-line output">Creating dashboard ... done</div>
-                            <div class="terminal-line output">Creating worker ... done</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="setup-card">
-                    <div class="setup-step">6</div>
-                    <h4>CLI-verktoy</h4>
-                    <div class="terminal terminal-small">
-                        <div class="terminal-body">
-                            <div class="terminal-line"><span class="prompt">$</span> nm-ai simulate --runs 100</div>
-                            <div class="terminal-line"><span class="prompt">$</span> nm-ai train --trials 200</div>
-                            <div class="terminal-line"><span class="prompt">$</span> nm-ai replay --file replay_001</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Repository Structure -->
-    <section class="section" id="repo">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">Repository</div>
-                <h2 class="section-title">Prosjektstruktur</h2>
-            </div>
-            <div class="repo-tree">
-                <pre class="tree-pre">
-ai-plattform/
-|
-|-- core/                    # Sentral kjerne
-|   |-- config/              # Konfigurasjon (pydantic)
-|   |-- logging/             # Strukturert logging
-|   |-- telemetry/           # Kjoretidsmetrikker
-|   |-- replay/              # Replay-system (JSONL)
-|   |-- evaluation/          # Ytelsesanalyse
-|   |-- experiments/         # Policy-administrasjon
-|
-|-- adapters/                # Environment Adapters
-|   |-- grocery_bot/         # Grocery Bot adapter
-|   |-- cv_task/             # Computer Vision (stub)
-|   |-- ml_task/             # Machine Learning (stub)
-|   |-- llm_task/            # Language Model (stub)
-|
-|-- solvers/                 # Solver Engine
-|   |-- grocery_solver/      # Komplett Grocery Bot solver
-|   |   |-- planner.py       # Item-prioritering
-|   |   |-- assignment.py    # Hungarian Algorithm
-|   |   |-- pathfinding.py   # A* med caching
-|   |   |-- collision.py     # Cooperative A*
-|   |   |-- action_generator.py
-|   |-- cv_solver/           # CV solver (stub)
-|   |-- ml_solver/           # ML solver (stub)
-|   |-- llm_solver/          # LLM solver (stub)
-|
-|-- simulator/               # Lokal simulator
-|   |-- engine/              # Spillmotor
-|   |-- generators/          # Map/ordre-generatorer
-|   |-- scoring/             # Poengberegning
-|   |-- renderer/            # Visualisering
-|
-|-- training/                # Auto-training system
-|   |-- tuner/               # Optuna-optimalisering
-|   |-- evaluator/           # Policy-evaluering
-|   |-- promotion/           # Policy-promotering
-|   |-- replay_analysis/     # Replay-analyse
-|
-|-- api/                     # Backend API
-|   |-- server/              # FastAPI endpoints
-|   |-- websocket_client/    # Live competition client
-|
-|-- dashboard/               # Web Interface
-|   |-- frontend/            # Next.js / React
-|   |-- backend/             # Dashboard backend
-|
-|-- scripts/                 # CLI og verktoy
-|-- tests/                   # Test suite
-|-- artifacts/               # Replays, modeller, metrikker
-|-- experiments/             # Eksperiment-data
-|-- docs/                    # Dokumentasjon
-|
-|-- Dockerfile
-|-- docker-compose.yml
-|-- requirements.txt
-|-- config.json
-|-- pyproject.toml
-                </pre>
-            </div>
-        </div>
-    </section>
-
-    <!-- Milestones -->
-    <section class="section section-dark" id="milestones">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">Roadmap</div>
-                <h2 class="section-title">Milepæler</h2>
-            </div>
-            <div class="milestone-timeline">
-                <div class="milestone active">
-                    <div class="milestone-marker">
-                        <div class="milestone-dot"></div>
-                    </div>
-                    <div class="milestone-content">
-                        <div class="milestone-label">Milepael 1 &mdash; Fundament</div>
-                        <h4>Grunnleggende plattform</h4>
-                        <ul>
-                            <li>GitHub repository med full struktur</li>
-                            <li>FastAPI server</li>
-                            <li>Basic simulator</li>
-                            <li>Baseline solver</li>
-                            <li>Web dashboard</li>
-                            <li>Replay viewer</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="milestone">
-                    <div class="milestone-marker">
-                        <div class="milestone-dot"></div>
-                    </div>
-                    <div class="milestone-content">
-                        <div class="milestone-label">Milepael 2 &mdash; Trening</div>
-                        <h4>Auto-training system</h4>
-                        <ul>
-                            <li>Auto-training pipeline</li>
-                            <li>Policy tuning med Optuna</li>
-                            <li>Experiment manager</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="milestone">
-                    <div class="milestone-marker">
-                        <div class="milestone-dot"></div>
-                    </div>
-                    <div class="milestone-content">
-                        <div class="milestone-label">Milepael 3 &mdash; Optimalisering</div>
-                        <h4>Full Grocery Bot optimal solver</h4>
-                        <ul>
-                            <li>Swarm coordination</li>
-                            <li>Nightmare optimization</li>
-                            <li>Daglig kartoptimalisering</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="brand-text">NM i AI 2026 Platform</span>
-                    <p>Modulaer AI-konkurranseplattform</p>
-                </div>
-                <div class="footer-links">
-                    <a href="https://github.com/Larsottojohnsen/ai-plattform" target="_blank">GitHub</a>
-                    <a href="#architecture">Arkitektur</a>
-                    <a href="#setup">Oppsett</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Lars Otto Johnsen. NM i AI Competition Platform.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="assets/script.js"></script>
+    <script src="assets/solver.js"></script>
+    <script src="assets/dashboard.js"></script>
 </body>
 </html>
